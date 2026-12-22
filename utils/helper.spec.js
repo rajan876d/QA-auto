@@ -46,8 +46,9 @@ async function createEntity(    userData, accessToken, module, { request }) {
     const responseBody = await response.json();
     const statusCode = response.status();
     expect(statusCode).toBe(201);
-    if (responseBody && responseBody.id) {
-        return responseBody.id;
+    const entityId = responseBody?.id ?? responseBody?._id ?? responseBody?.contact?._id;
+    if (entityId) {
+        return entityId;
     } else {
         return null;    
     }
@@ -94,11 +95,11 @@ async function deleteEntity(accessToken, module, entityId, status, { request }) 
         'Accept': 'application/json',
         'authorization': "Bearer " + accessToken,
     };
-    const response = await request.delete(apiUrl + module,{
+    const response = await request.delete(`${apiUrl}${module}/${entityId}`,{
         headers,
     });
     const statusCode = response.status();
-    expect(statusCode).toBe(200);
+    expect(statusCode, `DELETE ${module}/${entityId} failed: ${await response.text()}`).toBe(parseInt(status));
 }
 
 module.exports = {

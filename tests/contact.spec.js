@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pageobject/login.po.js';
 const testData = require('../fixtures/login.json');
 import { ContactPage } from '../pageobject/contact.po.js';
@@ -84,7 +84,7 @@ test.describe('Contact testcases', () => {
         );
     });
 
-test.only('constact Delete Test', async ({ page, request }) => {
+test.only('Contact Delete Test', async ({ page, request }) => {
     const data ={
      "firstName": "Rajan",
     "lastName": "Dongol",
@@ -100,14 +100,12 @@ test.only('constact Delete Test', async ({ page, request }) => {
     }
     const contact = new ContactPage(page);
     const accesssToken = await authenticateUser(testData.validUser.Email, testData.validUser.Password, { request });
-    await createEntity(data, accesssToken, '/contacts', { request });
-    page.reload();
+    const id = await createEntity(data, accesssToken, '/contacts', { request });
     await page.reload();
     await contact.viewContact(data.firstName, data.lastName);
-   const id = await getEntity(accesssToken, '/contacts', 200, { request });
-await deleteEntity(accesssToken, '/contacts', id, 200, { request });
-    await contact.contactDelete();
-    
+    await deleteEntity(accesssToken, '/contacts', id, 200, { request });
+    await page.reload();
+    await expect(page.getByRole('row').filter({ hasText: `${data.firstName} ${data.lastName}` })).toHaveCount(0);
 });
 
 });
