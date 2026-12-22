@@ -1,0 +1,29 @@
+{
+  "contactData": {
+    "firstName": "Rajan",
+    "lastName": "Dongol",
+    "dateOfBirth": "2005-01-15",
+    "email": "rajandongol1@gmail.com",
+    "phone": "2025550198",
+    "address": "100  Street",
+    "address2": "Suite 2",
+    "city": "Kathmandu",
+    "state": "Dk",
+    "postal": "90210",
+    "country": "Nepal"
+  },
+    "editContact": {
+    "firstName": "Sajan",
+    "lastName": "Dongol",
+    "dateOfBirth": "2005-01-15",
+    "email": "rajandongol2@gmail.com",
+    "phone": "2025550199",
+    "address": "100  Street",
+    "address2": "Suite 2",
+    "city": "Kathmandu",
+    "state": "Dk",
+    "postal": "90210",
+    "country": "Nepal"
+  }
+}
+
