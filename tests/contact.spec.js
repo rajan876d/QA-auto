@@ -84,7 +84,7 @@ test.describe('Contact testcases', () => {
         );
     });
 
-test.only('Contact Delete Test', async ({ page, request }) => {
+test('Contact Delete Test', async ({ page, request }) => {
     const data ={
      "firstName": "Rajan",
     "lastName": "Dongol",
