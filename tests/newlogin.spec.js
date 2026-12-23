@@ -48,7 +48,7 @@ test.describe('invalid login tests', () => {
         await login.verifyInvalidLogin();
     });
 
-        test('Login using empty username and valid password', async ({ page }) => {
+        test('Logining using empty username and valid password', async ({ page }) => {
         const login = new LoginPage(page);
         await login.login("", testData.validUser.password);
         await login.verifyInvalidLogin();
