@@ -11,6 +11,7 @@ exports.LoginPage = class LoginPage {
         this.alertMessage = '//span[@id="error"]';
     }
 
+
     async login(email, password) {
         await this.page.locator(this.emailInput).fill(email);
         await this.page.locator(this.passwordInput).fill(password);
